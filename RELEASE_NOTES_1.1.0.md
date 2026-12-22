@@ -23,3 +23,7 @@
 - 实机 9.9.38-55173 安装成功，LiteLoader 面板正常显示版本
 
 exe 未做代码签名，首次运行可能触发 SmartScreen 或杀软误报。
+## 资产
+
+- `QQ_LiteLoader_OneClick.exe` 13,069,301 B —— 安装器本体
+- `QQ9.9.38.55173_x64.exe` 334,427,312 B —— 已验证可用的 QQNT 官方安装包，SHA256 `210DA461038EED54D757084D74CC9BEE4A2F04CA4FBECAB91D332B0B3B627E45`，未做任何改动，来源腾讯官方 CDN
