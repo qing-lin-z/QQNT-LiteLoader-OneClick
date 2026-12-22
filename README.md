@@ -77,3 +77,16 @@ MIT
 
 - [LiteLoaderQQNT-Anti-Recall-Fix](https://github.com/qing-lin-z/LiteLoaderQQNT-Anti-Recall-Fix)：防撤回修复版，图片会缓存到本地
 
+
+## 支持的 QQ 版本
+
+已在 **QQNT 9.9.38（9.9.38-55173）** 实机验证（列表里带「已验证」的就是这一版）。Release 页附上了对应的官方 x64 安装包，免去找版本的麻烦：
+
+```
+QQ9.9.38.55173_x64.exe
+334,427,312 B
+SHA256 210DA461038EED54D757084D74CC9BEE4A2F04CA4FBECAB91D332B0B3B627E45
+```
+
+原包来自腾讯官方 CDN（`qqdl.gtimg.cn`），没有改动过一个字节。55173 之后的热更新版本（如 9.9.38-55723）结构一致，装完重启若提示"版本更新中"，先截断更新再跑一次安装器即可。
+
