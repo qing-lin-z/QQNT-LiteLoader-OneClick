@@ -1,47 +1,155 @@
 # QQNT-LiteLoader-OneClick
 
-给 QQNT 一键安装 [LiteLoaderQQNT](https://github.com/LiteLoaderQQNT/LiteLoaderQQNT) 的小工具：选一个 `QQ.exe`，它负责绕过完整性校验、铺好 LiteLoader、生成启动脚本，并且把两套插件目录焊到一起。
+<p align="center">
+  <b>轻量 · 简洁 · 开源 · 福瑞</b> 🐾
+</p>
 
-适用于 QQNT 9.9.38（`9.9.38-55173` / `-55723`），其它版本需要重新提取特征码。
+<p align="center">
+  一个面向 Windows 的 LiteLoaderQQNT 一键安装工具
+</p>
 
-## 它做了什么
+<p align="center">
+  <code>Python</code> · <code>Windows</code> · <code>LiteLoaderQQNT</code>
+</p>
 
-1. 定位版本目录：优先读 `versions/config.json` 的 `curVersion`，否则取 build 号最大的完整目录；自动跳过"更新没下完"的空目录
-2. 绕过校验：在 `QQNT.dll` 里按特征码打 23 字节补丁（`...E8 → ...B801000000`），让完整性校验函数返回 1，并把原始字节写入 `QQNT.dll.llpatch.json` 供回滚
-3. 部署 LiteLoader：解压内置的 1.4.1 到 `resources/app/LiteLoaderQQNT`，顺手修掉 `store.js` 在 Node 22+ 的 `dirent.path` 崩溃
-4. 改入口：`package.json` 的 `main` 指向 `loadLiteLoader.js`，原值备份到 `package.json.llbak`
-5. 生成 `启动QQ-带LiteLoader.bat`（GBK 编码），内含 `set LITELOADERQQNT_PROFILE=<QQ根>\data\LiteLoader`
-6. 目录联接：把 `<QQ根>\plugins` 联接（junction）到 `<QQ根>\data\LiteLoader\plugins`。这样双击 `QQ.exe` 和用 bat 启动读到的是同一份插件，不会再出现"装了插件但没效果 / 有时能用有时不能用"
-7. 挡自动更新：对 `versions` 目录加 `icacls` 拒绝写入，避免热更新把补丁和 LiteLoader 冲掉
+## 📖 项目简介
 
-卸载时按记录逐字节还原 DLL、复原 `main`、移除联接、删除目录与 bat、解除 ACL。
+QQNT-LiteLoader-OneClick 是一个面向 Windows 用户的 LiteLoaderQQNT 一键安装工具。
 
-## 用法
+本项目旨在解决特定新版 QQNT 环境下，旧版 LiteLoaderQQNT 安装与运行过程中遇到的兼容性问题。
 
-图形界面（双击 exe 或 `python QQ_LiteLoader_一键安装.py`）：
+通过自动识别 QQ 安装目录、部署 LiteLoaderQQNT、处理插件目录以及备份和恢复相关配置，让安装过程更加简单。
+
+本项目秉持「轻量 · 简洁 · 开源 · 福瑞」的理念，希望为 LiteLoaderQQNT 用户提供一个简单、易用的安装工具。
+
+本项目是独立开发的第三方安装工具，不是 LiteLoaderQQNT 的官方版本，也不是其官方分支。
+
+## ✨ 功能特点
+
+| 功能 | 说明 |
+| --- | --- |
+| 🚀 一键安装 | 自动识别 QQ 安装目录并执行安装 |
+| 🔧 兼容性处理 | 针对已验证的 QQNT 版本进行适配 |
+| 📦 自动部署 | 部署 LiteLoaderQQNT 1.4.1 |
+| 🔗 插件目录统一 | 使用 Junction 统一两套插件目录 |
+| 💾 自动备份 | 修改前保存相关文件及配置 |
+| ↩️ 卸载还原 | 根据备份记录恢复原始配置 |
+| 🖥️ 图形界面 | 无需手动输入复杂命令 |
+| ⚙️ 命令行支持 | 支持通过命令行执行安装和卸载 |
+
+## 🖼️ 软件截图
+
+<p align="center">
+  <img src="docs/images/main-window.png" width="600" alt="LiteLoaderQQNT 版本面板">
+</p>
+
+<p align="center">
+  <sub>安装完成后，LiteLoaderQQNT 面板显示 1.4.1 / QQNT 9.9.38-55173 / Electron 40 / Node 24.11.1 正常加载</sub>
+</p>
+
+## 📋 兼容性
+
+| 项目 | 版本 / 状态 |
+| --- | --- |
+| 操作系统 | Windows |
+| QQNT | 9.9.38-55173（已实机验证） |
+| QQNT | 9.9.38-55723（适用范围，需进一步验证） |
+| LiteLoaderQQNT | 1.4.1 |
+| Python | 支持 Python 环境运行 |
+| 独立 EXE | 无需单独安装 Python |
+
+**注意：** 当前版本的兼容性处理依赖特定 QQNT 文件特征。其他 QQ 版本不保证兼容，请勿强行使用。
+
+Release 页附带了 9.9.38-55173 的官方 x64 安装包，方便对齐版本，文件未经任何改动：
 
 ```
-选择 QQ.exe → 勾选"阻止自动更新" → 安装 LiteLoader
+QQ9.9.38.55173_x64.exe   334,427,312 B
+SHA256 210DA461038EED54D757084D74CC9BEE4A2F04CA4FBECAB91D332B0B3B627E45
 ```
 
-命令行：
+## 🚀 使用方法
+
+### 方式一：使用图形界面
+
+1. 从 Releases 获取本项目的安装器。
+2. 确保 QQ 已完全退出。
+3. 启动安装器。
+4. 选择本机已经安装的 QQ.exe。
+5. 根据提示选择安装选项。
+6. 等待安装完成。
+
+### 方式二：使用 Python
+
+安装依赖：
 
 ```bash
-python "QQ_LiteLoader_一键安装.py" "E:\QQ\QQ.exe"                # 安装
-python "QQ_LiteLoader_一键安装.py" "E:\QQ\QQ.exe" --uninstall    # 卸载还原
-python "QQ_LiteLoader_一键安装.py" "E:\QQ\QQ.exe" --no-block-update
+pip install -r requirements.txt
 ```
 
-安装前必须完全退出 QQ（任务管理器确认没有 `QQ.exe`），否则 `QQNT.dll` 被占用会直接报错退出。
+执行安装：
 
-## 目录联接行为
+```bash
+python QQ_LiteLoader_一键安装.py "E:\QQ\QQ.exe"
+```
 
-- `<QQ根>\plugins` 不存在 → 直接 `mklink /J`
-- 已存在且是真实目录 → 先把里面的插件搬进 `data\LiteLoader\plugins`，再建联接
-- 遇到同名项 → 保留原处、跳过联接，日志里列出来，不覆盖你的东西
-- 卸载 → 只删联接，插件本体保留
+卸载并恢复：
 
-## 构建单文件 exe
+```bash
+python QQ_LiteLoader_一键安装.py "E:\QQ\QQ.exe" --uninstall
+```
+
+不阻止自动更新：
+
+```bash
+python QQ_LiteLoader_一键安装.py "E:\QQ\QQ.exe" --no-block-update
+```
+
+## 🔄 安装与卸载
+
+安装器会在修改相关文件前保存备份信息。卸载时，根据记录执行对应的恢复操作，包括：
+
+- 恢复 `QQNT.dll` 原始字节。
+- 恢复 `package.json` 原始入口。
+- 移除创建的目录联接。
+- 删除安装器创建的启动脚本。
+- 清除安装器设置的目录权限限制。
+
+用户原有的插件和配置会尽可能保留。
+
+建议在安装或卸载前备份 QQ 目录及重要插件配置。
+
+## ⚠️ 风险与免责声明
+
+本项目属于第三方 QQNT 修改工具，不隶属于腾讯，也未获得腾讯官方背书。
+
+使用本项目可能产生以下风险：
+
+- 修改 QQ 客户端文件可能触发客户端安全机制。
+- 第三方加载器可能导致 QQ 异常、崩溃或账号受到安全限制。
+- QQ 更新可能导致兼容性失效。
+- 阻止自动更新可能使客户端无法及时获得安全更新。
+- 第三方插件可能带来额外的隐私和安全风险。
+
+本项目不承诺能够规避腾讯的所有检测，也不保证账号不会受到限制。
+
+请用户自行评估风险，并确保使用符合相关软件协议和适用法律。
+
+建议优先使用 QQ 官方渠道获取和更新 QQ 客户端。本项目不对 QQ 客户端做任何再分发，Release 中附带的安装包为腾讯官方 CDN 原文件，校验值见兼容性一节。
+
+## 📦 第三方组件与鸣谢
+
+本项目使用了 LiteLoaderQQNT 相关组件。感谢原项目及相关开发者的工作：
+
+- https://github.com/LiteLoaderQQNT/LiteLoaderQQNT
+- https://github.com/Mzdyl/LiteLoaderQQNT_Install
+
+本项目与上述项目相互独立。第三方组件的版权及许可证应以各自项目的实际许可文件为准。
+
+## 🛠️ 开发与构建
+
+本项目主要使用 Python 开发。
+
+构建独立 EXE：
 
 ```bash
 pip install pyinstaller pillow
@@ -49,44 +157,34 @@ python make_icon.py
 pyinstaller --onefile --windowed --icon ll_icon.ico --name "QQ_LiteLoader_OneClick" "QQ_LiteLoader_一键安装.py"
 ```
 
-产物约 13 MB，不依赖 Python 环境。没有代码签名，首次运行可能触发 SmartScreen 或杀软误报。
+## 🐛 问题反馈
 
-## 验证过的场景
+如果你在使用过程中遇到问题，欢迎提交 GitHub Issue。
 
-- QQNT 9.9.38-55173 + LiteLoader 1.4.1 实机安装，探针插件回写版本号成功
-- 合成目标（伪造 `QQNT.dll`，SIG 放在指定偏移）：安装、幂等重装、卸载精确还原
-- 目录联接：无 plugins 目录直接建、已有插件自动合并、同名冲突跳过
-- 卸载：`main` 复原、DLL 23 字节还原、LiteLoader 目录删除、联接移除
+提交问题时建议附上：
 
-## 已知限制
+- QQNT 版本号
+- Windows 版本
+- 安装器版本
+- 错误提示或日志
+- 问题出现的操作步骤
 
-- 特征码只覆盖已验证的 9.9.38 系列；其它版本会报"特征码没命中"
-- 只处理 Windows；`icacls` 挡更新需要当前用户对版本目录有权限
-- 卸载不会删除 `data\LiteLoader` 下的插件与配置
+请勿上传 QQ 账号、密码、聊天记录或其他隐私信息。
 
-## 鸣谢
+## 📄 License
 
-- [LiteLoaderQQNT](https://github.com/LiteLoaderQQNT/LiteLoaderQQNT)
-- [Mzdyl/LiteLoaderQQNT_Install](https://github.com/Mzdyl/LiteLoaderQQNT_Install)：特征码与打补丁思路来源
+本项目采用 MIT License。
 
-## License
-
-MIT
+请注意，第三方组件不一定采用相同许可证，使用及再分发时应遵循各自的授权条件。
 
 ## 相关项目
 
 - [LiteLoaderQQNT-Anti-Recall-Fix](https://github.com/qing-lin-z/LiteLoaderQQNT-Anti-Recall-Fix)：防撤回修复版，图片会缓存到本地
 
+<p align="center">
+  <b>QQNT-LiteLoader-OneClick</b>
+</p>
 
-## 支持的 QQ 版本
-
-已在 **QQNT 9.9.38（9.9.38-55173）** 实机验证（列表里带「已验证」的就是这一版）。Release 页附上了对应的官方 x64 安装包，免去找版本的麻烦：
-
-```
-QQ9.9.38.55173_x64.exe
-334,427,312 B
-SHA256 210DA461038EED54D757084D74CC9BEE4A2F04CA4FBECAB91D332B0B3B627E45
-```
-
-原包来自腾讯官方 CDN（`qqdl.gtimg.cn`），没有改动过一个字节。55173 之后的热更新版本（如 9.9.38-55723）结构一致，装完重启若提示"版本更新中"，先截断更新再跑一次安装器即可。
-
+<p align="center">
+  轻量 · 简洁 · 开源 · 福瑞 🐾
+</p>

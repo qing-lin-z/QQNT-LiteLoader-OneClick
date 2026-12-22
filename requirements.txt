@@ -1,0 +1,2 @@
+# 运行安装器只需要 Python 3.9+ 标准库（tkinter 随官方安装包提供）
+# 构建 EXE 另需：pyinstaller、pillow
