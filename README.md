@@ -46,7 +46,7 @@ python "QQ_LiteLoader_一键安装.py" "E:\QQ\QQ.exe" --no-block-update
 ```bash
 pip install pyinstaller pillow
 python make_icon.py
-pyinstaller --onefile --windowed --icon ll_icon.ico --name "QQ_LiteLoader一键安装" "QQ_LiteLoader_一键安装.py"
+pyinstaller --onefile --windowed --icon ll_icon.ico --name "QQ_LiteLoader_OneClick" "QQ_LiteLoader_一键安装.py"
 ```
 
 产物约 13 MB，不依赖 Python 环境。没有代码签名，首次运行可能触发 SmartScreen 或杀软误报。

@@ -15,7 +15,7 @@
 完全退出 QQ → 运行 exe → 选择 QQ.exe → 安装 LiteLoader
 ```
 
-命令行：`QQ_LiteLoader一键安装.exe "E:\QQ\QQ.exe"`，卸载加 `--uninstall`。
+命令行：`QQ_LiteLoader_OneClick.exe "E:\QQ\QQ.exe"`，卸载加 `--uninstall`。
 
 ## 校验
 
