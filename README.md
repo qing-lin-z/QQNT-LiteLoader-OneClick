@@ -72,3 +72,8 @@ pyinstaller --onefile --windowed --icon ll_icon.ico --name "QQ_LiteLoader一键�
 ## License
 
 MIT
+
+## 相关项目
+
+- [LiteLoaderQQNT-Anti-Recall-Fix](https://github.com/qing-lin-z/LiteLoaderQQNT-Anti-Recall-Fix)：防撤回修复版，图片会缓存到本地
+
