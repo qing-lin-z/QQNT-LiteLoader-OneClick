@@ -58,6 +58,8 @@ QQNT-LiteLoader-OneClick 是一个面向 Windows 用户的 LiteLoaderQQNT 一键
 | Python | 支持 Python 环境运行 |
 | 独立 EXE | 无需单独安装 Python |
 
+实测记录：9.9.38-55173 + LiteLoaderQQNT 1.4.1 组合已连续正常运行 5 天，期间未出现下线、安全警告或封号。
+
 **注意：** 当前版本的兼容性处理依赖特定 QQNT 文件特征。其他 QQ 版本不保证兼容，请勿强行使用。
 
 Release 页附带了 9.9.38-55173 的官方 x64 安装包，方便对齐版本，文件未经任何改动：
